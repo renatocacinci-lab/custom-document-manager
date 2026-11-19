@@ -1,0 +1,67 @@
+# Objavljuje novu verziju plugina kad se na GitHub pošalje tag oblika v1.2.3.
+# Provjerava da tag odgovara verziji u zaglavlju plugina, slaže
+# custom-document-manager.zip i prilaže ga uz release s opisom iz CHANGELOG.md.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Provjera verzije
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' custom-document-manager.php | awk '{print $NF}')
+          CONST=$(grep -oE "'CDM_VERSION', '[^']+'" custom-document-manager.php | cut -d"'" -f4)
+          echo "Tag: $TAG | Zaglavlje: $HEADER | CDM_VERSION: $CONST"
+          if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$CONST" ]; then
+            echo "::error::Tag v$TAG ne odgovara verziji u custom-document-manager.php ($HEADER / $CONST)."
+            exit 1
+          fi
+          if ! grep -qE "^## \[?$TAG\]?" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md nema odjeljak za verziju $TAG."
+            exit 1
+          fi
+
+      - name: PHP provjera sintakse
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Složi ZIP
+        run: |
+          mkdir -p build/custom-document-manager
+          git archive HEAD | tar -x -C build/custom-document-manager
+          cd build/custom-document-manager
+          rm -rf .github .gitignore .gitattributes
+          cd .. && zip -qr ../custom-document-manager.zip custom-document-manager
+
+      - name: Bilješke iz CHANGELOG.md
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          awk -v v="$TAG" '
+            $0 ~ "^## \\[?"v"\\]?" {on=1; next}
+            on && /^## / {exit}
+            on {print}
+          ' CHANGELOG.md > notes.md
+          cat notes.md
+
+      - name: Objavi release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # Release je napravljen ručno na GitHubu: samo dodaj/zamijeni ZIP.
+            gh release upload "$GITHUB_REF_NAME" custom-document-manager.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" custom-document-manager.zip \
+              --title "Verzija ${GITHUB_REF_NAME#v}" \
+              --notes-file notes.md
+          fi
