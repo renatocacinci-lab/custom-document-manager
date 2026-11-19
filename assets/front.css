@@ -1,0 +1,60 @@
+.cdm-docs { --cdm-accent: #1d4ed8; --cdm-border: #e5e7eb; --cdm-muted: #6b7280; margin: 1.5em 0; }
+.cdm-search { width: 100%; max-width: 420px; padding: .6em .9em; border: 1px solid var(--cdm-border); border-radius: 6px; margin-bottom: 1.2em; font-size: 1em; }
+.cdm-group { margin-bottom: 2em; }
+.cdm-group-title { font-size: 1.15em; margin: 0 0 .6em; padding-bottom: .3em; border-bottom: 2px solid var(--cdm-accent); }
+.cdm-list { list-style: none; margin: 0; padding: 0; }
+.cdm-item { display: flex; align-items: center; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--cdm-border); margin: 0; }
+.cdm-icon { flex: 0 0 44px; height: 52px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box;
+	font-size: 11px; font-weight: 700; color: #fff; background: #64748b; border-radius: 4px 12px 4px 4px; letter-spacing: .02em; }
+.cdm-icon-pdf { background: #dc2626; }
+.cdm-icon-doc, .cdm-icon-docx, .cdm-icon-odt, .cdm-icon-rtf { background: #2563eb; }
+.cdm-icon-xls, .cdm-icon-xlsx, .cdm-icon-ods, .cdm-icon-csv { background: #16a34a; }
+.cdm-icon-ppt, .cdm-icon-pptx, .cdm-icon-odp { background: #ea580c; }
+.cdm-icon-zip, .cdm-icon-rar, .cdm-icon-7z { background: #7c3aed; }
+.cdm-icon-jpg, .cdm-icon-jpeg, .cdm-icon-png, .cdm-icon-gif, .cdm-icon-webp { background: #0891b2; }
+.cdm-body { flex: 1; min-width: 0; }
+.cdm-title { display: block; font-weight: 600; line-height: 1.35; }
+.cdm-meta { display: block; font-size: .85em; color: var(--cdm-muted); margin-top: 2px; }
+.cdm-desc { font-size: .9em; margin-top: 4px; }
+.cdm-desc p { margin: 0 0 .4em; }
+.cdm-files { font-size: .9em; margin-top: 4px; }
+.cdm-files summary { cursor: pointer; color: var(--cdm-accent); }
+.cdm-files ul { margin: .4em 0 0 1em; padding: 0; }
+.cdm-files .cdm-meta { display: inline; }
+.cdm-btn { flex: 0 0 auto; display: inline-block; padding: .55em 1.1em; background: var(--cdm-accent); color: #fff !important; text-decoration: none !important;
+	border-radius: 6px; font-size: .9em; font-weight: 600; white-space: nowrap; transition: opacity .15s; }
+.cdm-btn:hover, .cdm-btn:focus { opacity: .85; }
+.cdm-btn-locked { background: #6b7280; }
+@media (max-width: 560px) {
+	.cdm-item { flex-wrap: wrap; }
+	.cdm-item .cdm-btn { text-align: center; margin-left: 58px; width: calc(100% - 58px); }
+}
+
+/* ---------- Navigacija po razinama ---------- */
+.cdm-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .9em; margin-bottom: 1em; color: var(--cdm-muted); }
+.cdm-crumbs a { color: var(--cdm-accent); text-decoration: none; }
+.cdm-crumbs a:hover { text-decoration: underline; }
+.cdm-crumbs [aria-current] { color: inherit; font-weight: 600; color: #111827; }
+.cdm-sep { opacity: .6; }
+.cdm-searchform { display: flex; gap: 8px; max-width: 520px; margin-bottom: 1.4em; }
+.cdm-searchform .cdm-search { flex: 1; margin: 0; max-width: none; }
+.cdm-searchform .cdm-btn { border: 0; cursor: pointer; }
+.cdm-result-info { margin: 0 0 1em; }
+.cdm-result-info a { color: var(--cdm-accent); }
+.cdm-level-title { margin: 0 0 .4em; font-size: 1.4em; }
+.cdm-level-desc { color: var(--cdm-muted); margin-bottom: 1.2em; }
+.cdm-level-desc p { margin: 0 0 .5em; }
+.cdm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-bottom: 1.8em; }
+.cdm-card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--cdm-border); border-radius: 10px;
+	background: #fff; color: inherit !important; text-decoration: none !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.cdm-card:hover, .cdm-card:focus-visible { border-color: var(--cdm-accent); box-shadow: 0 4px 14px rgba(0,0,0,.07); transform: translateY(-2px); }
+.cdm-card-icon { width: 30px; height: 30px; fill: var(--cdm-accent); opacity: .85; margin-bottom: 4px; }
+.cdm-card-name { font-weight: 600; line-height: 1.3; }
+.cdm-card-meta { font-size: .85em; color: var(--cdm-muted); }
+.cdm-sub-title { font-size: 1em; text-transform: uppercase; letter-spacing: .04em; color: var(--cdm-muted); margin: 0 0 .4em; }
+.cdm-item-cat a { color: var(--cdm-accent); text-decoration: none; }
+.cdm-empty { color: var(--cdm-muted); }
+@media (max-width: 560px) {
+	.cdm-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+	.cdm-card { padding: 12px 14px; }
+}
