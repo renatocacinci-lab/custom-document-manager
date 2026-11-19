@@ -1,0 +1,18 @@
+# Promjene
+
+## 1.3.0
+- Ažuriranja preko GitHuba: nova verzija se pojavljuje u WordPressu kao obavijest i instalira jednim klikom.
+- Zaštita od slučajne zamjene pluginom istog imena s wordpress.org (`Update URI`).
+- Gumb **Provjeri ažuriranja** na popisu dodataka.
+
+## 1.2.0
+- Navigacija po razinama: kartice kategorija, ulazak u podkategorije i putanja za povratak.
+- Pretraga unutar kategorije i podkategorija, s kategorijom uz svaki rezultat.
+- Novi atributi: `prikaz`, `poredak_kategorija`, `naslov`.
+
+## 1.1.0
+- Uvoz dokumenata i kategorija iz WordPress Download Managera.
+- Stari shortcodeovi `[wpdm_package]` i `[wpdm_category]` rade i nakon deaktivacije Download Managera.
+
+## 1.0.0
+- Prva verzija: kategorije, bulk upload, paketi s ZIP preuzimanjem, brojač preuzimanja, shortcode `[dokumenti]`.
