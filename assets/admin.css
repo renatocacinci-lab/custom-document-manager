@@ -1,0 +1,23 @@
+.cdm-bulk .cdm-panel { background: #fff; border: 1px solid #dcdcde; padding: 4px 20px 16px; margin: 16px 0; max-width: 960px; }
+.cdm-bulk .cdm-cats ul { margin: 4px 0 0 20px; }
+.cdm-bulk .cdm-cats > ul { margin-left: 0; columns: 3 220px; }
+.cdm-bulk .cdm-cats li { break-inside: avoid; }
+.cdm-bulk .cdm-mode { display: block; margin: 8px 0; }
+.cdm-bulk .cdm-mode .description { display: block; margin-left: 24px; }
+.cdm-dropzone { border: 2px dashed #c3c4c7; border-radius: 6px; padding: 28px; text-align: center; background: #f6f7f7; transition: .15s; }
+.cdm-dropzone.is-over { border-color: #2271b1; background: #f0f6fc; }
+.cdm-queue { margin: 12px 0; }
+.cdm-bar { display: inline-block; width: 80px; height: 6px; background: #dcdcde; border-radius: 3px; vertical-align: middle; overflow: hidden; }
+.cdm-bar span { display: block; height: 100%; width: 0; background: #2271b1; transition: width .2s; }
+.cdm-status.is-done .cdm-bar span { width: 100%; background: #00a32a; }
+.cdm-status.is-error .cdm-bar span { width: 100%; background: #d63638; }
+.cdm-status.is-error em { color: #d63638; font-style: normal; }
+#cdm-summary { margin-left: 10px; font-weight: 600; }
+
+.cdm-file-list { margin: 0; }
+.cdm-file-list li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-bottom: 1px solid #f0f0f1; }
+.cdm-file-list .cdm-ext { font-size: 10px; font-weight: 700; background: #2271b1; color: #fff; padding: 2px 5px; border-radius: 3px; min-width: 32px; text-align: center; }
+.cdm-file-list .cdm-name { flex: 1; word-break: break-all; }
+.cdm-file-list .cdm-size { color: #646970; }
+.cdm-file-list .button-link { text-decoration: none; padding: 0 4px; }
+.cdm-file-list .cdm-remove { color: #b32d2e; }
