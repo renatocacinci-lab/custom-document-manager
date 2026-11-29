@@ -1,7 +1,7 @@
-# Custom Document Manager
+# Lynxdocs Document Manager
 
 ## Instalacija
-WordPress → Dodaci → Dodaj novi → Učitaj dodatak → odaberi `custom-document-manager.zip` → Aktiviraj.
+WordPress → Dodaci → Dodaj novi → Učitaj dodatak → odaberi `custom-document-manager.zip` ([preuzmi najnoviju verziju](https://github.com/renatocacinci-lab/custom-document-manager/releases/latest/download/custom-document-manager.zip)) → Aktiviraj.
 U izborniku se pojavljuje **Dokumenti**.
 
 ## Korištenje
@@ -55,7 +55,7 @@ WordPress provjerava ažuriranja dvaput dnevno, a odmah ih možeš provjeriti li
 
 Isto polje sprječava da WordPress plugin zamijeni nekim istoimenim pluginom s wordpress.org.
 
-**Privatni repozitorij** (preporučeno): na GitHubu napravi token (Settings → Developer settings →
+Ovaj repozitorij je javan, pa token nije potreban. **Privatni repozitorij** (samo za privatnu kopiju plugina): na GitHubu napravi token (Settings → Developer settings →
 Fine-grained tokens → Generate new token):
 - Repository access: *Only select repositories*, odaberi `custom-document-manager`
 - Permissions → Repository → *Contents: Read-only*
