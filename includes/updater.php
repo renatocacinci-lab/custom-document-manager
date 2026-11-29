@@ -258,14 +258,14 @@ final class CDM_Updater {
 		$err = get_site_transient( self::ERROR );
 		$r   = get_site_transient( self::CACHE );
 		if ( $err ) {
-			echo '<div class="notice notice-error is-dismissible"><p><strong>Custom Document Manager:</strong> ' . esc_html( $err ) . '</p></div>';
+			echo '<div class="notice notice-error is-dismissible"><p><strong>Lynxdocs Document Manager:</strong> ' . esc_html( $err ) . '</p></div>';
 			return;
 		}
 		$current = get_file_data( self::$file, array( 'v' => 'Version' ) );
 		if ( is_array( $r ) && $r && version_compare( $r['version'], $current['v'], '>' ) ) {
-			echo '<div class="notice notice-warning is-dismissible"><p><strong>Custom Document Manager:</strong> dostupna je verzija ' . esc_html( $r['version'] ) . '. Ažuriraj je u popisu ispod.</p></div>';
+			echo '<div class="notice notice-warning is-dismissible"><p><strong>Lynxdocs Document Manager:</strong> dostupna je verzija ' . esc_html( $r['version'] ) . '. Ažuriraj je u popisu ispod.</p></div>';
 		} else {
-			echo '<div class="notice notice-success is-dismissible"><p><strong>Custom Document Manager:</strong> imaš najnoviju verziju (' . esc_html( $current['v'] ) . ').</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p><strong>Lynxdocs Document Manager:</strong> imaš najnoviju verziju (' . esc_html( $current['v'] ) . ').</p></div>';
 		}
 	}
 
