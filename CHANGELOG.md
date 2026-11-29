@@ -1,5 +1,9 @@
 # Promjene
 
+## 1.3.1
+- Novi naziv: **Lynxdocs Document Manager** (mapa i datoteka plugina ostaju iste, pa postojeće instalacije normalno dobivaju ažuriranja).
+- Repozitorij je javan: ažuriranja rade bez tokena.
+
 ## 1.3.0
 - Ažuriranja preko GitHuba: nova verzija se pojavljuje u WordPressu kao obavijest i instalira jednim klikom.
 - Zaštita od slučajne zamjene pluginom istog imena s wordpress.org (`Update URI`).
