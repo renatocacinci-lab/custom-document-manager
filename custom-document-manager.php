@@ -1,11 +1,13 @@
 <?php
 /**
- * Plugin Name:       Custom Document Manager
+ * Plugin Name:       Lynxdocs Document Manager
  * Description:       Jednostavno upravljanje dokumentima: kategorije, bulk upload (više datoteka odjednom, kao zasebni dokumenti ili kao jedan paket), brojač preuzimanja i shortcode [dokumenti] za prikaz.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Custom
+ * Author:            Lynx Digital
+ * Author URI:        https://lynx-digital.net
+ * Plugin URI:        https://lynx-digital.net/hr/rjesenja/lynxdocs-document-manager/
  * Text Domain:       cdm
  * Update URI:        https://github.com/renatocacinci-lab/custom-document-manager
  */
@@ -14,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CDM_VERSION', '1.3.0' );
+define( 'CDM_VERSION', '1.3.1' );
 define( 'CDM_URL', plugin_dir_url( __FILE__ ) );
 
 final class CDM_Plugin {
