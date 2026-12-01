@@ -66,21 +66,6 @@ Zatim u `wp-config.php`, iznad retka „That's all, stop editing”, dodaj:
 
 Token ima rok trajanja. Kad istekne, na popisu dodataka pojavi se crvena poruka i treba napraviti novi.
 
-### Objava nove verzije
-1. Napravi izmjene u kodu.
-2. Povećaj verziju na **dva** mjesta u `custom-document-manager.php`: `Version:` u zaglavlju i `CDM_VERSION`.
-3. U `CHANGELOG.md` dodaj odjeljak `## 1.x.y` s popisom promjena.
-4. Pošalji promjene na GitHub i dodaj tag:
-
-       git commit -am "Verzija 1.x.y"
-       git tag v1.x.y
-       git push && git push --tags
-
-GitHub Action (`.github/workflows/release.yml`) provjeri da se tag i verzija podudaraju, složi `custom-document-manager.zip`
-i objavi release s opisom iz CHANGELOG.md. Nakon toga sve stranice s ovim pluginom dobiju obavijest o ažuriranju.
-
-Release možeš napraviti i ručno na GitHubu (Releases → Draft a new release → novi tag `v1.x.y`). Action će ZIP dodati sam.
-
 ## Napomene
 - Najveću veličinu datoteke određuje hosting (`upload_max_filesize`). Broj datoteka po uploadu nije ograničen jer se šalju jedna po jedna.
 - Datoteke se spremaju u medijateku. Postavka „Samo za prijavljene” štiti link za preuzimanje, ali ne i izravan URL datoteke u `/wp-content/uploads/`.
