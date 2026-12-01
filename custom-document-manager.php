@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Lynxdocs Document Manager
- * Description:       Jednostavno upravljanje dokumentima: kategorije, bulk upload (više datoteka odjednom, kao zasebni dokumenti ili kao jedan paket), brojač preuzimanja i shortcode [dokumenti] za prikaz.
- * Version:           1.3.1
+ * Description:       Jednostavno upravljanje dokumentima: kategorije, bulk upload (više datoteka odjednom, kao zasebni dokumenti ili kao jedan paket), brojač preuzimanja, uvoz iz WordPress Download Managera (WPDM) i shortcode [dokumenti] za prikaz.
+ * Version:           1.3.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Lynx Digital
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CDM_VERSION', '1.3.1' );
+define( 'CDM_VERSION', '1.3.2' );
 define( 'CDM_URL', plugin_dir_url( __FILE__ ) );
 
 final class CDM_Plugin {
