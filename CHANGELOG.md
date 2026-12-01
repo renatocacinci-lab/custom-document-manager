@@ -1,5 +1,9 @@
 # Promjene
 
+## 1.3.2
+- U prozoru „Prikaži detalje” autor (Lynx Digital) je link na lynx-digital.net, a početna stranica dodatka vodi na stranicu Lynxdocsa umjesto na GitHub.
+- Opis plugina spominje uvoz iz WordPress Download Managera (WPDM).
+
 ## 1.3.1
 - Novi naziv: **Lynxdocs Document Manager** (mapa i datoteka plugina ostaju iste, pa postojeće instalacije normalno dobivaju ažuriranja).
 - Repozitorij je javan: ažuriranja rade bez tokena.
