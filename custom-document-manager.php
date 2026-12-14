@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lynxdocs Document Manager
  * Description:       Jednostavno upravljanje dokumentima: kategorije, bulk upload (više datoteka odjednom, kao zasebni dokumenti ili kao jedan paket), brojač preuzimanja, uvoz iz WordPress Download Managera (WPDM) i shortcode [dokumenti] za prikaz.
- * Version:           1.3.2
+ * Version:           1.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Lynx Digital
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CDM_VERSION', '1.3.2' );
+define( 'CDM_VERSION', '1.4.0' );
 define( 'CDM_URL', plugin_dir_url( __FILE__ ) );
 
 final class CDM_Plugin {
@@ -111,14 +111,29 @@ final class CDM_Plugin {
 		} ) );
 	}
 
-	public static function download_url( $doc_id, $file = 'all' ) {
-		return add_query_arg(
-			array(
-				'cdm_download' => (int) $doc_id,
-				'file'         => $file,
-			),
-			home_url( '/' )
+	/**
+	 * Link za preuzimanje. Uz $view = true PDF se otvara u pregledniku
+	 * (Content-Disposition: inline) umjesto da se sprema na disk.
+	 */
+	public static function download_url( $doc_id, $file = 'all', $view = false ) {
+		$args = array(
+			'cdm_download' => (int) $doc_id,
+			'file'         => $file,
 		);
+		if ( $view ) {
+			$args['view'] = 1;
+		}
+		return add_query_arg( $args, home_url( '/' ) );
+	}
+
+	/** Je li privitak PDF (po ekstenziji datoteke). */
+	public static function is_pdf( $att_id ) {
+		$path = get_attached_file( $att_id );
+		if ( ! $path ) {
+			return false;
+		}
+		$type = wp_check_filetype( $path );
+		return $type['type'] === 'application/pdf';
 	}
 
 	private static function file_ext( $att_id ) {
@@ -413,8 +428,12 @@ final class CDM_Plugin {
 		?>
 		<p><label><input type="checkbox" name="cdm_members_only" value="1" <?php checked( $members, 1 ); ?> /> Samo za prijavljene korisnike</label></p>
 		<p>Broj preuzimanja: <strong><?php echo (int) $count; ?></strong></p>
-		<?php if ( $post->post_status === 'publish' && self::get_files( $post->ID ) ) : ?>
+		<?php $files = self::get_files( $post->ID ); ?>
+		<?php if ( $post->post_status === 'publish' && $files ) : ?>
 			<p><a href="<?php echo esc_url( self::download_url( $post->ID ) ); ?>">Testno preuzimanje</a></p>
+			<?php if ( count( $files ) === 1 && self::is_pdf( $files[0] ) ) : ?>
+				<p><a href="<?php echo esc_url( self::download_url( $post->ID, 'all', true ) ); ?>" target="_blank" rel="noopener">Otvori PDF u pregledniku</a></p>
+			<?php endif; ?>
 		<?php endif; ?>
 		<p class="description">Shortcode za samo ovaj dokument:<br /><code>[dokumenti id="<?php echo (int) $post->ID; ?>"]</code></p>
 		<?php
@@ -517,6 +536,7 @@ final class CDM_Plugin {
 		}
 		$doc_id = absint( $_GET['cdm_download'] );
 		$which  = isset( $_GET['file'] ) ? sanitize_key( $_GET['file'] ) : 'all';
+		$view   = ! empty( $_GET['view'] );
 		$doc    = get_post( $doc_id );
 
 		$can_preview = $doc && current_user_can( 'edit_post', $doc_id );
@@ -524,7 +544,7 @@ final class CDM_Plugin {
 			wp_die( 'Dokument nije pronađen.', 'Nije pronađeno', array( 'response' => 404 ) );
 		}
 		if ( get_post_meta( $doc_id, '_cdm_members_only', true ) && ! is_user_logged_in() ) {
-			wp_safe_redirect( wp_login_url( self::download_url( $doc_id, $which ) ) );
+			wp_safe_redirect( wp_login_url( self::download_url( $doc_id, $which, $view ) ) );
 			exit;
 		}
 
@@ -544,7 +564,9 @@ final class CDM_Plugin {
 				wp_die( 'Datoteka nije dostupna.', 'Greška', array( 'response' => 404 ) );
 			}
 			self::count_download( $doc_id );
-			self::send_file( $path, basename( $path ) );
+			// PDF uz ?view=1 otvara se u pregledniku; sve ostalo se preuzima.
+			$inline = $view && self::is_pdf( $att_id );
+			self::send_file( $path, basename( $path ), $inline ? 'application/pdf' : '', false, $inline );
 		}
 
 		// Više datoteka: ZIP.
@@ -588,7 +610,7 @@ final class CDM_Plugin {
 		update_post_meta( $doc_id, '_cdm_downloads', $count + 1 );
 	}
 
-	private static function send_file( $path, $download_name, $mime = '', $delete_after = false ) {
+	private static function send_file( $path, $download_name, $mime = '', $delete_after = false, $inline = false ) {
 		if ( ! $mime ) {
 			$type = wp_check_filetype( $path );
 			$mime = $type['type'] ? $type['type'] : 'application/octet-stream';
@@ -598,7 +620,7 @@ final class CDM_Plugin {
 		}
 		nocache_headers();
 		header( 'Content-Type: ' . $mime );
-		header( 'Content-Disposition: attachment; filename="' . str_replace( '"', '', $download_name ) . '"; filename*=UTF-8\'\'' . rawurlencode( $download_name ) );
+		header( 'Content-Disposition: ' . ( $inline ? 'inline' : 'attachment' ) . '; filename="' . str_replace( '"', '', $download_name ) . '"; filename*=UTF-8\'\'' . rawurlencode( $download_name ) );
 		header( 'Content-Length: ' . filesize( $path ) );
 		header( 'X-Content-Type-Options: nosniff' );
 		readfile( $path );
@@ -624,7 +646,7 @@ final class CDM_Plugin {
 	 * [dokumenti id="123"]                      – jedan dokument
 	 * Atributi: prikaz="navigacija|grupirano|lista", pretraga="da|ne", poredak="datum|naziv",
 	 *           poredak_kategorija="naziv|naziv_obrnuto", naslov="Dokumenti", broj="-1",
-	 *           prikazi_preuzimanja="da|ne"
+	 *           prikazi_preuzimanja="da|ne", pdf="preglednik|preuzmi"
 	 */
 	public static function shortcode( $atts ) {
 		$atts = (array) $atts;
@@ -640,6 +662,7 @@ final class CDM_Plugin {
 				'naslov'              => 'Dokumenti',
 				'broj'                => -1,
 				'prikazi_preuzimanja' => 'ne',
+				'pdf'                 => 'preglednik',
 			),
 			$atts,
 			'dokumenti'
@@ -1010,6 +1033,7 @@ final class CDM_Plugin {
 	}
 
 	private static function render_list( $docs, $a, $show_category = false ) {
+		$pdf_view = ! isset( $a['pdf'] ) || $a['pdf'] !== 'preuzmi';
 		echo '<ul class="cdm-list">';
 		foreach ( $docs as $doc ) {
 			$files = self::get_files( $doc->ID );
@@ -1061,12 +1085,24 @@ final class CDM_Plugin {
 			if ( ! $single && ! $locked ) {
 				echo '<details class="cdm-files"><summary>Prikaži datoteke</summary><ul>';
 				foreach ( $files as $f ) {
-					printf(
-						'<li><a href="%s" rel="nofollow">%s</a> <span class="cdm-meta">%s</span></li>',
-						esc_url( self::download_url( $doc->ID, $f ) ),
-						esc_html( basename( (string) get_attached_file( $f ) ) ),
-						esc_html( size_format( self::file_size( $f ) ) )
-					);
+					$name = basename( (string) get_attached_file( $f ) );
+					$fsize = size_format( self::file_size( $f ) );
+					if ( $pdf_view && self::is_pdf( $f ) ) {
+						printf(
+							'<li><a href="%s" target="_blank" rel="noopener nofollow" title="Otvori u novoj kartici">%s</a> <span class="cdm-meta">%s · <a href="%s" rel="nofollow">preuzmi</a></span></li>',
+							esc_url( self::download_url( $doc->ID, $f, true ) ),
+							esc_html( $name ),
+							esc_html( $fsize ),
+							esc_url( self::download_url( $doc->ID, $f ) )
+						);
+					} else {
+						printf(
+							'<li><a href="%s" rel="nofollow">%s</a> <span class="cdm-meta">%s</span></li>',
+							esc_url( self::download_url( $doc->ID, $f ) ),
+							esc_html( $name ),
+							esc_html( $fsize )
+						);
+					}
 				}
 				echo '</ul></details>';
 			}
@@ -1076,6 +1112,13 @@ final class CDM_Plugin {
 				printf(
 					'<a class="cdm-btn cdm-btn-locked" href="%s">Prijavite se za preuzimanje</a>',
 					esc_url( wp_login_url( empty( $_GET['dkat'] ) ? self::base_url() : add_query_arg( 'dkat', sanitize_title( wp_unslash( $_GET['dkat'] ) ), self::base_url() ) ) ) // phpcs:ignore
+				);
+			} elseif ( $single && $pdf_view && self::is_pdf( $files[0] ) ) {
+				// PDF: glavna tipka otvara dokument u novoj kartici, ispod je link za spremanje.
+				printf(
+					'<span class="cdm-actions"><a class="cdm-btn" href="%s" target="_blank" rel="noopener nofollow">Otvori</a><a class="cdm-dl-link" href="%s" rel="nofollow">Preuzmi</a></span>',
+					esc_url( self::download_url( $doc->ID, 'all', true ) ),
+					esc_url( self::download_url( $doc->ID ) )
 				);
 			} else {
 				printf(

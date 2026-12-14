@@ -31,8 +31,12 @@ Ostali atributi:
 - `poredak_kategorija="naziv_obrnuto"` – kartice obrnutim redom, npr. da „2025” bude ispred „2024”
 - `naslov="Arhiva dokumenata"` – naziv prvog koraka u putanji (zadano: „Dokumenti”)
 - `pretraga="ne"`, `prikazi_preuzimanja="da"`
+- `pdf="preuzmi"` – PDF-ovi se preuzimaju kao i ostale datoteke (zadano: `pdf="preglednik"`, otvaraju se u pregledniku)
 
 Svaki dokument prikazuje naziv, datum, veličinu i tipku **Preuzmi**.
+PDF dokumenti umjesto toga imaju tipku **Otvori**, koja PDF otvara u novoj kartici preglednika, i ispod nje link **Preuzmi** za spremanje na računalo.
+U paketima se PDF datoteke s popisa također otvaraju u pregledniku, a „Preuzmi sve (ZIP)” radi kao i prije.
+Otvaranje u pregledniku računa se kao preuzimanje u brojaču.
 Opis kategorije (Dokumenti → Kategorije) prikazuje se ispod naslova kategorije.
 Boju mijenjaš u CSS-u teme: `.cdm-docs { --cdm-accent: #c00; }`
 Na jednoj stranici koristi samo jedan shortcode s navigacijom.

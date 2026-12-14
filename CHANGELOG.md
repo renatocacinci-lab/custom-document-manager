@@ -1,5 +1,11 @@
 # Promjene
 
+## 1.4.0
+- PDF dokumenti se otvaraju u pregledniku (nova kartica) umjesto da se odmah preuzimaju. Uz tipku **Otvori** ostaje link **Preuzmi** za spremanje.
+- U paketima se pojedinačne PDF datoteke također otvaraju u pregledniku.
+- Novi atribut `pdf="preuzmi"` vraća staro ponašanje (preuzimanje).
+- U uređivanju PDF dokumenta dodan je link „Otvori PDF u pregledniku”.
+
 ## 1.3.2
 - U prozoru „Prikaži detalje” autor (Lynx Digital) je link na lynx-digital.net, a početna stranica dodatka vodi na stranicu Lynxdocsa umjesto na GitHub.
 - Opis plugina spominje uvoz iz WordPress Download Managera (WPDM).
