@@ -25,9 +25,15 @@
 	border-radius: 6px; font-size: .9em; font-weight: 600; white-space: nowrap; transition: opacity .15s; }
 .cdm-btn:hover, .cdm-btn:focus { opacity: .85; }
 .cdm-btn-locked { background: #6b7280; }
+.cdm-actions { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cdm-actions .cdm-btn { min-width: 6.5em; text-align: center; }
+.cdm-dl-link { font-size: .8em; color: var(--cdm-muted) !important; text-decoration: underline; }
+.cdm-dl-link:hover, .cdm-dl-link:focus { color: var(--cdm-accent) !important; }
 @media (max-width: 560px) {
 	.cdm-item { flex-wrap: wrap; }
-	.cdm-item .cdm-btn { text-align: center; margin-left: 58px; width: calc(100% - 58px); }
+	.cdm-item > .cdm-btn { text-align: center; margin-left: 58px; width: calc(100% - 58px); }
+	.cdm-actions { margin-left: 58px; width: calc(100% - 58px); }
+	.cdm-actions .cdm-btn { width: 100%; box-sizing: border-box; }
 }
 
 /* ---------- Navigacija po razinama ---------- */
